@@ -69,7 +69,6 @@ export const authOptions: NextAuthOptions = {
 
   callbacks: {
     async jwt({ token, user }) {
-      console.log("JWT CALLBACK:", { token, user });
 
       if (user) {
         token.kanzToken = user.token;
