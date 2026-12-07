@@ -6,22 +6,22 @@ import { FiArrowRight, FiStar } from "react-icons/fi";
 
 const heroImages = [
   {
-    src: "/images/header1.avif",
+    src: "/Images/header1.avif",
     alt: "Home and Living",
     shape: "rounded-tl-[100px] rounded-br-[35px]",
   },
   {
-    src: "/images/header2.avif",
+    src: "/Images/header2.avif",
     alt: "Food and Drinks",
     shape: "rounded-tr-[90px] rounded-bl-[35px]",
   },
   {
-    src: "/images/header3.avif",
+    src: "/Images/header3.avif",
     alt: "Fashion",
     shape: "rounded-bl-[90px] rounded-tr-[35px]",
   },
   {
-    src: "/images/header4.avif",
+    src: "/Images/header4.avif",
     alt: "Music and Instruments",
     shape: "rounded-br-[100px] rounded-tl-[35px]",
   },
