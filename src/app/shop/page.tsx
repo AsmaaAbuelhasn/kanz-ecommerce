@@ -1,9 +1,12 @@
 
+import { connection } from "next/server";
 import getCats from "@/CallApi/GetCats.action";
 import getProducts from "@/CallApi/GetProducts.action";
 import ShopClient from "./ShopClient";
 
 export default async function ShopPage() {
+  await connection();
+
   try {
     const [categories, products] = await Promise.all([
       getCats(),

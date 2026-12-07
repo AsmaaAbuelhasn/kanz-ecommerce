@@ -71,10 +71,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-brand-ivory font-body text-brand-charcoal">
         <CartCountProvider>
       <Providers>
-      <Suspense fallback={<div className="h-20" />}>
-      <Navbar />
-      </Suspense>
-       <ScrollToTop/>
+      <Suspense fallback={null}>
+  <Navbar />
+  <ScrollToTop />
+</Suspense>
      {children}
 
      <Footer/>
