@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KANZ – A World of Treasures
 
-## Getting Started
+KANZ is a modern e-commerce web application designed to bring a variety of lifestyle products together in one place. From home essentials and fashion to food, music, and more, KANZ offers a smooth and enjoyable shopping experience through an elegant and responsive interface.
 
-First, run the development server:
+## ✨ Features
+
+- **Modern Homepage:** An engaging landing page with promotional sections and featured collections.
+- **Product Catalog:** Browse products and explore different categories.
+- **Product Details:** View product information, images, pricing, discounts, and related products.
+- **Search & Filtering:** Find products and explore collections.
+- **Authentication:** User registration and login functionality.
+- **Shopping Cart:** Add, update, and remove products from the cart.
+- **Checkout:** Enter shipping details and proceed with the checkout flow.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
+- **Wishlist & User Navigation:** User-oriented navigation and account experience.
+
+## 🛠️ Tech Stack
+
+- **Next.js** – React framework
+- **React** – UI development
+- **TypeScript** – Type safety
+- **Tailwind CSS** – Styling
+- **shadcn/ui** – UI components
+- **React Icons** – Icons
+- **React Hook Form** – Form handling
+- **Zod** – Form validation
+- **NextAuth.js** – Authentication
+- **REST API** – Backend communication
+
+## 🎨 Design
+
+KANZ follows a warm and elegant visual identity:
+
+- Ivory and cream backgrounds
+- Gold accents
+- Charcoal typography and sections
+- Cormorant Garamond headings
+- Inter body typography
+- Soft rounded cards and organic section layouts
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd kanz
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Configure your environment variables in a `.env.local` file.
+
+Example:
+
+```env
+NEXTAUTH_SECRET=your_nextauth_secret
+NEXTAUTH_URL=http://localhost:3000
+```
+
+Add any other environment variables required by your project.
+
+5. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+6. Open your browser:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Build
 
-## Learn More
+To create a production build:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To run the production server locally:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run start
+```
 
-## Deploy on Vercel
+## 🌐 Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+KANZ can be deployed using [Vercel](https://vercel.com/).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push the project to GitHub.
+2. Import the repository into Vercel.
+3. Configure the required environment variables.
+4. Deploy the application.
+
+## 🔗 Links
+
+- **Live Demo:** Add your Vercel deployment URL here.
+- **GitHub Repository:** Add your repository URL here.
+
+## 👩‍💻 Developer
+
+Developed with care as a modern e-commerce project using Next.js, React, and TypeScript.
+
+---
+
+**KANZ – A World of Treasures.**

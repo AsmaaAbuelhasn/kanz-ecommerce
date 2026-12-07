@@ -1,0 +1,39 @@
+:root {
+  /* Primary Brand Colors */
+  --kanz-ivory: #FFF8EF;
+  --kanz-cream: #F5EBDD;
+  --kanz-gold: #C58B35;
+  --kanz-gold-hover: #A96F22;
+  --kanz-charcoal: #29231F;
+  --kanz-gray: #81766B;
+  --kanz-border: #E8D9C5;
+  --kanz-white: #FFFFFF;
+
+  /* Secondary Accent Colors */
+  --kanz-sage: #DCE5D5;
+  --kanz-sage-dark: #71856B;
+  --kanz-blush: #F2DDD2;
+  --kanz-terracotta: #C77D60;
+  --kanz-butter: #F5E5B8;
+  --kanz-brown: #72513B;
+
+  /* Background Colors */
+  --kanz-bg-soft: #FCF5EA;
+  --kanz-bg-dark: #29231F;
+  --kanz-card: #FFFFFF;
+
+  /* Typography */
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Inter", sans-serif;
+
+  /* UI Effects */
+  --kanz-radius-sm: 12px;
+  --kanz-radius-md: 20px;
+  --kanz-radius-lg: 32px;
+  --kanz-radius-xl: 48px;
+
+  --kanz-shadow: 0 8px 30px rgba(41, 35, 31, 0.06);
+  --kanz-shadow-hover: 0 16px 40px rgba(41, 35, 31, 0.12);
+
+  --kanz-transition: all 0.35s ease;
+}
