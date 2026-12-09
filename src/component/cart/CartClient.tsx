@@ -42,14 +42,14 @@ function formatPrice(price: number) {
 
 export default function CartClient({ data }: Props) {
   const router = useRouter();
-  const { showSuccess,showError } = useToast();
-  let { cartCount,setCartCount } = useCartCount();
+  const { showSuccess, showError } = useToast();
+  const { cartCount, refreshCartCount } = useCartCount();
 
 
   const [loading, setLoading] = useState(true);
-     const [ productDetails, setProductDetails] = useState(null);
+  const [productDetails, setProductDetails] = useState(null);
 
- 
+
   // الـ API response موجود داخل data.data
   // وبيانات الـ Cart موجودة داخل data.data.data
   const cart = productDetails ?? (data.success ? data.data.data : null);
@@ -57,7 +57,7 @@ export default function CartClient({ data }: Props) {
 
   const products = cart?.products ?? [];
   console.log(cart)
-const cartId = cart?._id ?? "";
+  const cartId = cart?._id ?? "";
 
 
 
@@ -68,42 +68,47 @@ const cartId = cart?._id ?? "";
   const total = subtotal;
 
   useEffect(() => {
-         setProductDetails(data.success ? data.data.data : null);
+    setProductDetails(data.success ? data.data.data : null);
 
     if (!data.success && data.unauthorized) {
       router.replace("/auth/login?callbackUrl=/cart");
-      
+
       return;
     }
 
     setLoading(false);
   }, [data.success, data.unauthorized, router]);
 
-  async function updateCount(id:string,newCount:number,sign:string){
-   const response = await UpdateCartAPI(id,newCount)
-   if(response.success){
-    showSuccess(response.message)
-    console.log(response.data)
-   setProductDetails(response.data.data)
-   sign=="+"?setCartCount((prev:number) => prev + 1):setCartCount((prev:number) => prev -  1)
-   }
-   else{
-    showError(response.message)
-   }
 
+  async function updateCount(
+    id: string,
+    newCount: number
+  ) {
+    const response = await UpdateCartAPI(id, newCount);
+
+    if (response.success) {
+      showSuccess(response.message);
+
+      setProductDetails(response.data.data);
+      await refreshCartCount();
+    } else {
+      showError(response.message);
+    }
   }
-  async function deleteProduct(id:string){
-    const response=await DeleteProductFromCart(id)
 
-    if(response.success){
-    showSuccess(response.message)
-    console.log(response.data)
-   setProductDetails(response.data.data)
-   }
-   else{
-    showError(response.message)
-   }
 
+
+  async function deleteProduct(id: string) {
+    const response = await DeleteProductFromCart(id);
+
+    if (response.success) {
+      showSuccess(response.message);
+
+      setProductDetails(response.data.data);
+      await refreshCartCount();
+    } else {
+      showError(response.message);
+    }
   }
 
 
@@ -213,9 +218,9 @@ const cartId = cart?._id ?? "";
               </div>
 
               <div className="space-y-5">
-                {products.map((item:CartItem)=>{
-                      const product = item.product;
-                      console.log(item)
+                {products.map((item: CartItem) => {
+                  const product = item.product;
+                  console.log(item)
 
                   // السعر في الـ Cart API موجود في item.price
                   const price = item.price;
@@ -258,15 +263,18 @@ const cartId = cart?._id ?? "";
                               </Link>
                             </div>
 
+
                             <button
                               type="button"
-                              onClick={()=>deleteProduct(product._id)}
+                              onClick={() => deleteProduct(product._id)}
                               aria-label="Remove product"
                               title="Remove product"
-                              className="shrink-0 cursor-not-allowed rounded-full p-2 text-kanz-gray opacity-50"
+                              className="shrink-0 rounded-full p-2 text-kanz-gray transition hover:bg-red-50 hover:text-red-500"
                             >
                               <FiTrash2 size={17} />
                             </button>
+
+
                           </div>
 
                           <div className="mt-3 flex items-center gap-2">
@@ -287,9 +295,11 @@ const cartId = cart?._id ?? "";
                             <div className="flex h-10 items-center rounded-full border border-kanz-border">
                               <button
                                 type="button"
-                                 onClick={()=>updateCount(item.product._id,item.count-1,"-")}
-                                className="flex h-10 w-9 cursor-not-allowed items-center justify-center text-kanz-gray opacity-40"
-                                {...(item.count <= 1 && { disabled: true })}
+                                onClick={() =>
+                                  updateCount(item.product._id, item.count - 1)
+                                }
+                                disabled={item.count <= 1}
+                                className="flex h-10 w-9 items-center justify-center text-kanz-gray hover:text-kanz-gold disabled:cursor-not-allowed disabled:opacity-40"
                               >
                                 <FiMinus size={13} />
                               </button>
@@ -300,9 +310,11 @@ const cartId = cart?._id ?? "";
 
                               <button
                                 type="button"
-                                onClick={()=>updateCount(product._id,item.count+1,"+")}
-                                className="flex h-10 w-9 cursor-not-allowed items-center justify-center text-kanz-gray opacity-40"
-                                {...(item.count >= product.quantity && { disabled: true })}
+                                onClick={() =>
+                                  updateCount(item.product._id, item.count + 1)
+                                }
+                                disabled={item.count >= product.quantity}
+                                className="flex h-10 w-9 items-center justify-center text-kanz-gray hover:text-kanz-gold disabled:cursor-not-allowed disabled:opacity-40"
                               >
                                 <FiPlus size={13} />
                               </button>

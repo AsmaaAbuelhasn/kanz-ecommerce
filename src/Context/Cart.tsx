@@ -13,6 +13,7 @@ import {
 type CartCountContextType = {
   cartCount: number;
   setCartCount: React.Dispatch<React.SetStateAction<number>>;
+  refreshCartCount: () => Promise<void>;
 };
 
 const CartCountContext = createContext<CartCountContextType | undefined>(
@@ -26,31 +27,33 @@ export default function CartCountProvider({
 }) {
   const [cartCount, setCartCount] = useState(0);
 
-  useEffect(() => {
-    async function getCart() {
-      try {
-        const cart = await getFromCart();
+  async function refreshCartCount() {
+    try {
+      const cart = await getFromCart();
 
-        if (cart.success) {
-          const products: CartItem[] = cart.data.data.products ?? [];
+      if (cart.success) {
+        const products: CartItem[] = cart.data.data.products ?? [];
 
-          const countItems = products.reduce(
-            (total, item) => total + item.count,
-            0
-          );
+        const countItems = products.reduce(
+          (total, item) => total + item.count,
+          0
+        );
 
-          setCartCount(countItems);
-        }
-      } catch (error) {
-        console.error("Failed to fetch cart:", error);
+        setCartCount(countItems);
       }
+    } catch (error) {
+      console.error("Failed to fetch cart:", error);
     }
+  }
 
-    getCart();
+  useEffect(() => {
+    refreshCartCount();
   }, []);
 
   return (
-    <CartCountContext.Provider value={{ cartCount, setCartCount }}>
+    <CartCountContext.Provider
+      value={{ cartCount, setCartCount, refreshCartCount }}
+    >
       {children}
     </CartCountContext.Provider>
   );
