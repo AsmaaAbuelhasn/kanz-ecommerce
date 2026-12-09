@@ -264,6 +264,7 @@ export default function CartClient({ data }: Props) {
                             </div>
 
 
+
                             <button
                               type="button"
                               onClick={() => deleteProduct(product._id)}
